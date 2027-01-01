@@ -1,0 +1,499 @@
+body {
+    background-color: #bca89f;
+    font-family: 'Times New Roman', Times, serif;
+    text-align: center;
+}
+
+#game {
+    width: 600px;
+    height: 400px;
+    margin: 30px auto;
+    border: 6px solid #34210d;
+}
+
+#room {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    overflow: hidden;
+    background-color: rgb(193, 181, 233);
+}
+
+/* Floor */
+
+#room::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 30%;
+    background-color: #a8754e;
+    background-image: 
+         repeating-linear-gradient(
+            90deg,
+            transparent 0px 40px,
+            #8e603f 40px 60px
+        ),
+        repeating-linear-gradient(
+            0deg,
+            transparent 0px 37px,
+            #8e603f 37px 40px
+        );
+
+}
+
+#bed {
+    position: absolute;
+    width: 180px;
+    height: 75px;
+    background-color: #553824;
+    bottom: 76px;
+    left: 30px;
+    z-index: 1;
+}
+
+/* Mattress */
+
+#bed::before {
+    content: "";
+    position: absolute;
+    width: 160px;
+    height: 30px;
+    background-color: #9974b1;
+    top: 10px;
+    left: 10px;
+}
+
+/* Pillow */
+
+#bed::after {
+    content: "";
+    position: absolute;
+    width: 45px;
+    height: 30px;
+    background-color: aliceblue;
+    top: 10px;
+    left: 10px;
+    z-index: 2;
+}
+
+#window {
+    position: absolute;
+    width: 120px;
+    height: 100px;
+    background-color: #553824;
+    top: 50px;
+    right: 85px;
+    padding: 8px;
+    box-sizing: border-box;
+}
+
+#glass {
+    width: 100%;
+    height: 100%;
+    background-color: #553824;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1fr 1fr;
+    gap: 5px;
+}
+
+.pane {
+    background: linear-gradient(
+        to bottom,
+        #d05300,
+        #ec9e0e
+    );
+}
+
+/* Windowsill */
+
+#window::after {
+    content: "";
+    position: absolute;
+    width: 140px;
+    height: 12px;
+    background-color: #553824;
+    bottom: -6px;
+    left: -10px;
+}
+
+.curtain {
+    position: absolute;
+    top: -1px;
+    width: 27px;
+    height: 75px;
+    background-color: #6c4a8e;
+    z-index: 2;
+}
+
+.left-curtain {
+    left: -6px;
+}
+
+.right-curtain {
+    right: -6px;
+}
+
+#rod {
+    position: absolute;
+    width: 140px;
+    height: 5px;
+    background-color: #c8a20a;
+    top: -5px;
+    left: -10px;
+    z-index: 3;
+}
+
+#rat {
+    position: absolute;
+    width: 100px;
+    height: 70px;
+    bottom: 45px;
+    left: 300px;
+    z-index: 2;
+    animation: idle 3s ease-in-out infinite;
+}
+
+#rbody {
+    position: absolute;
+    width: 75px;
+    height: 50px;
+    background-color: #aaa09a;
+    bottom: 0;
+    left: 7px;
+    border-radius: 40%;
+    z-index: 1;
+}
+
+#rhead {
+    position: absolute;
+    width: 55px;
+    height: 50px;
+    background-color: #aaa09a;
+    border-radius: 50%;
+    bottom: 27px;
+    right: 0;
+}
+
+.ear {
+    position: absolute;
+    width: 17px;
+    height: 19px;
+    background-color: #f6b0db;
+    border: 5px solid #a39a95;
+    border-radius: 50%;
+    top: -15px;
+    right: 31px;
+}
+
+.left-ear {
+    left: -2px;
+}
+
+.right-ear {
+    right: -5px;
+}
+
+.eye {
+    position: absolute;
+    width: 12px;
+    height: 12px;
+    background-color: #292323;
+    border-radius: 50%;
+    top: 12px;
+    right: 12px;
+    z-index: 1;
+}
+
+#sparkle {
+    position: absolute;
+    width: 5px;
+    height: 5px;
+    background-color: white;
+    border-radius: 50%;
+    left: 1px;
+    top: 1px;
+    z-index: 2;
+}
+
+#teeny {
+    position: absolute;
+    width: 3px;
+    height: 3px;
+    background-color: white;
+    border-radius: 50%;
+    left: 6px;
+    top: 6px;
+    z-index: 2;
+}
+
+#lash {
+    position: absolute;
+    width: 2.5px;
+    height: 7px;
+    background-color: #181515;
+    transform: rotate(-45deg);
+    border-radius: 40%;
+    z-index: 0;
+    top: -2px;
+    left: -1.5px;
+}
+
+#nose {
+    position: absolute;
+    width: 9px;
+    height: 7px;
+    background-color: #e58b91;
+    border-radius: 50%;
+    right: -5px;
+    top: 23px;
+}
+
+#rtail {
+    position: absolute;
+    width: 45px;
+    height: 5px;
+    background-color: #d88e91;
+    border-radius: 50%;
+    bottom: 13px;
+    left: -28px;
+    transform: rotate(-20deg);
+    transform-origin: right center;
+}
+
+.foot {
+    position: absolute;
+    width: 18px;
+    height: 8px;
+    background-color: #d88e91;
+    border-radius: 50%;
+    bottom: -2px;
+    z-index: 2;
+}
+
+.left-foot {
+    left: 25px;
+}
+
+.right-foot {
+    left: 60px;
+}
+
+.whisker {
+    position: absolute;
+    width: 17px;
+    height: 1.5px;
+    background-color: #665c58;
+    top: 28px;
+}
+
+.left-whisker {
+    left: 55px;
+    top: 20px;
+    transform: rotate(9deg);
+    z-index: 3;
+}
+
+.right-whisker {
+    left: 56px;
+    top: 29px;
+    transform: rotate(-18.5deg);
+    z-index: 3;
+}
+
+#food-bowl {
+    position: absolute;
+    width: 55px;
+    height: 22px;
+    background-color: #b00909;
+    border-radius: 0 0 12px 12px;
+    bottom: 35px;
+    right: 30px;
+    z-index: 2;
+}
+
+#food {
+    position: absolute;
+    width: 40px;
+    height: 8px;
+    background: linear-gradient(
+        to bottom,
+        #8e5937,
+        rgb(88, 43, 14)
+    );
+    top: 2.5px;
+    left: 7.5px;
+    border-radius: 20%;
+}
+
+#water-bowl {
+    position: absolute;
+    width: 55px;
+    height: 22px;
+    background-color: #1411a8;
+    border-radius: 0 0 12px 12px;
+    bottom: 65px;
+    right: 30px;
+    z-index: 2;
+}
+
+#water {
+    position: absolute;
+    width: 40px;
+    height: 8px;
+    background: linear-gradient(
+        to bottom,
+        white,
+        rgb(91, 136, 249)
+    );
+    top: 2.5px;
+    left: 7.5px;
+    border-radius: 20%;
+}
+
+#menu {
+    position: relative;
+    top: 40px;
+    left: -44px;
+    width: 700px;
+    padding: 10px;
+    background-color: #593b29;
+    box-sizing: border-box;
+}
+
+#refill-water {
+    padding: 8px 15px;
+    background-color: #b8e7f2;
+    border: 2px solid #34210d;
+    cursor: pointer;
+    font-family:'Times New Roman', Times, serif;
+}
+
+#water-status {
+    color: #f5e6d8;
+    font-size: 14px;
+    margin: 5px 0;
+}
+
+#hunger-status {
+    color: #f5e6d8;
+    font-size: 14px;
+    margin: 5px 0;
+}
+
+#water-bar {
+    width: 120px;
+    height: 12px;
+    background-color: #38291f;
+    border: 2px solid #b8a08c;
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+#water-fill {
+    width: 100%;
+    height: 100%;
+    background-color: #5b9fc4;
+    transition: width 1s;
+}
+
+#hunger-bar {
+    width: 120px;
+    height: 12px;
+    background-color: #38291f;
+    border: 2px solid #b8a08c;
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+#hunger-fill {
+    width: 100%;
+    height: 100%;
+    background-color: #d6b47a;
+    transition: width 1s;
+}
+
+#menu-buttons {
+    display: flex;
+    gap: 45px;
+    justify-content: center;
+}
+
+#menu-buttons button {
+    padding: 10px 18px;
+    border: 2px solid #34210d;
+    background-color: #f49df4;
+    font-family:'Times New Roman', Times, serif;
+    cursor: pointer;
+}
+
+#stats {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+}
+
+.stat {
+    width: 140px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+@keyframes idle {
+    0% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-4px);
+    }
+
+    100% {
+        transform: translateY(0);
+    }
+}
+
+#rbody,
+#rhead {
+    transition: background-color 0.7s;
+}
+
+#rat.petted #rbody,
+#rat.petted #rhead {
+    background-color: #f3aec9;
+}
+
+/* Alex, if you're reading this, I hope you know how much pain and suffering this damn thing has caused me.
+ I love you and I hope you like it cuz holy cow coding is hard. */
+
+#secret-note {
+    display: none;
+    position: absolute;
+    width: 300px;
+    height: 250px;
+    background-color: #f5e6c8;
+    border: 3px solid #8b6845;
+    padding: 15px;
+    box-sizing: border-box;
+    z-index: 10;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+#love-letter {
+    width: 100%;
+    height: 160px;
+    font-family: "Times New Roman", serif;
+    font-size: 18px;
+    text-align: center;
+    white-space: pre-wrap;
+    overflow-y: auto;
+}
+
+#close-note {
+    float: right;
+}
