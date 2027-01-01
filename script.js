@@ -16,12 +16,6 @@ const refillButton = document.getElementById("refill-water");
 
 const rat = document.getElementById("rat");
 
-const noteButton = document.getElementById("note-button");
-
-const secretNote = document.getElementById("secret-note");
-
-const closeNote = document.getElementById("close-note");
-
 let waterLevel = 8;
 
 let hungerLevel = 100;
@@ -65,12 +59,4 @@ rat.addEventListener("click", function() {
     setTimeout(function() {
         rat.classList.remove("petted");
     }, 1000);
-});
-
-noteButton.addEventListener("click", function() {
-    secretNote.style.display = "block";
-});
-
-closeNote.addEventListener("click", function() {
-    secretNote.style.display = "none";
 });
